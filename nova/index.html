@@ -10,14 +10,14 @@
 <meta property="og:image" content="../img/hero-1100.webp">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E100C'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='800' font-size='15' fill='%23B9E22F'%3EMK%3C/text%3E%3C/svg%3E">
-<link rel="preload" as="image" href="../img/hero-1100.webp" fetchpriority="high">
+<link rel="preload" as="image" href="../img/hero-1100.webp" imagesrcset="../img/hero-640.webp 640w, ../img/hero-1100.webp 1100w" imagesizes="(max-width:700px) 50vw, 1180px" fetchpriority="high">
 <style>
 :root{--ink:#0E100C;--mu:#5B6157;--line:#E4E7DE;--bg:#FFFFFF;--soft:#F4F6EF;--lime:#B9E22F;--lime2:#CBEE52;--olive:#3F5708;--dk:#14170F}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg)}
 a{color:inherit}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
 .w{max-width:1180px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
 h1,h2,h3{letter-spacing:-.035em;line-height:1.04;font-weight:750;text-wrap:balance}
 h2{font-size:clamp(34px,5vw,56px)}
@@ -55,7 +55,7 @@ nav a{text-decoration:none}nav a:hover{color:var(--olive)}
 .hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 .card{margin-top:clamp(36px,5vw,56px);border-radius:28px;overflow:hidden;position:relative;background:var(--dk);box-shadow:0 30px 60px -30px rgba(14,16,12,.35)}
 .card img{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:60% 45%}
-@media(max-width:700px){.card img{aspect-ratio:4/3}}
+@media(max-width:700px){.card{border-radius:22px}.card img{aspect-ratio:4/3}}
 .chips{position:absolute;left:18px;right:18px;bottom:18px;display:flex;flex-wrap:wrap;gap:8px}
 .chips span{background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:650}
 .chips span b{color:var(--olive)}
@@ -106,7 +106,7 @@ nav a{text-decoration:none}nav a:hover{color:var(--olive)}
 .pg h3{font-size:21px}
 .pg span{font-size:14px;color:#D3D8CA}
 @media(max-width:900px){.pg{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.pg{grid-template-columns:1fr}}
+@media(max-width:520px){.pg{gap:10px}.pg li{aspect-ratio:1;border-radius:16px}.pg div{padding:30px 12px 11px}.pg h3{font-size:16px;line-height:1.15}.pg span{display:none}}
 
 /* koraci */
 .soft{background:var(--soft)}
@@ -158,6 +158,8 @@ details p{color:var(--mu);padding:0 48px 22px 0}
 @media(max-width:860px){.cols{grid-template-columns:1fr 1fr}}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-block:30px 40px;font-size:14px;color:var(--mu)}
 footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+.bar{display:none}
+@media(max-width:700px){.bar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:9;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);border-top:1px solid var(--line)}.bar a{flex:1;justify-content:center;min-height:48px;font-size:15px}body{padding-bottom:76px}header .hp{display:none}header{height:68px}.hero{padding-top:18px}.hero h1{font-size:40px}.hero .lead{font-size:17px;margin-top:14px}.hero .cta{margin-top:20px}.hero .cta .po{display:none}.card{margin-top:24px}.chips{left:12px;right:12px;bottom:12px;gap:6px}.chips span{padding:5px 11px;font-size:13px}.chips span:last-child{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -188,7 +190,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
         <a class="pill po big" href="#cene">Pogledaj cene</a>
       </div>
       <div class="card">
-        <img src="../img/hero-1100.webp" width="1100" height="733" alt="Trening sa šipkom u teretani" fetchpriority="high">
+        <img src="../img/hero-1100.webp" srcset="../img/hero-640.webp 640w, ../img/hero-1100.webp 1100w" sizes="(max-width:700px) 50vw, 1180px" width="1100" height="733" alt="Trening sa šipkom u teretani" fetchpriority="high">
         <div class="chips"><span>📍 Ustanička 204a</span><span>Otvoreno <b>svaki dan</b></span><span>Fitnes studio TAB</span></div>
       </div>
     </div>
@@ -363,5 +365,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   </div>
 </section>
 
+<div class="bar"><a class="pill pd" href="tel:+381604720799">Pozovi</a><a class="pill pl" href="#cene">Cene</a></div>
 </body>
 </html>
